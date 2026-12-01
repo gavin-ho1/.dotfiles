@@ -1,0 +1,42 @@
+# QuakeNotch shell integration
+function osc7_pwd() {
+    printf '\e]7;%s\e\\' "$(pwd)"
+}
+
+function chpwd() {
+    osc7_pwd
+}
+
+# OSC 133 Shell Integration
+autoload -Uz add-zsh-hook
+
+__osc133_cmd_start() {
+    printf "\033]133;A\007"
+}
+
+__osc133_preexec() {
+    printf "\033]133;L;%s\007" "$1"
+    printf "\033]133;C\007"
+}
+
+__osc133_precmd() {
+    printf "\033]133;D;%s\007" "$?"
+}
+
+add-zsh-hook precmd __osc133_cmd_start
+add-zsh-hook preexec __osc133_preexec
+add-zsh-hook precmd __osc133_precmd
+
+osc7_pwd
+
+export HISTFILE="$HOME/.zsh_history"
+export HISTSIZE=10000
+export SAVEHIST=10000
+setopt SHARE_HISTORY
+setopt HIST_VERIFY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_IGNORE_SPACE
+setopt APPEND_HISTORY
+setopt INC_APPEND_HISTORY

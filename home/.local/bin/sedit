@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Smart editor dispatch for superfile: pdf -> tdf, images -> timg, docx -> rendered as pdf via tdf, everything else -> nvim.
+file="$1"
+case "${file,,}" in
+  *.pdf) exec tdf "$file" ;;
+  *.png|*.jpg|*.jpeg|*.gif|*.bmp|*.webp|*.tiff|*.tif|*.heic)
+    timg "$file"
+    printf '\n(press any key to return to superfile)'
+    read -n1 -s
+    ;;
+  *.docx)
+    tmpdir=$(mktemp -d)
+    if soffice --headless --norestore --convert-to pdf --outdir "$tmpdir" "$file" >/dev/null 2>&1; then
+      base=$(basename "$file")
+      tdf "$tmpdir/${base%.*}.pdf"
+      rm -rf "$tmpdir"
+    else
+      rm -rf "$tmpdir"
+      echo "docx -> pdf conversion failed, falling back to nvim" >&2
+      sleep 1
+      exec nvim "$file"
+    fi
+    ;;
+  *) exec nvim "$file" ;;
+esac

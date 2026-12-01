@@ -1,0 +1,27 @@
+font-family = FiraCode Nerd Font Mono
+window-padding-x = 0
+theme = Ardoise
+background-opacity = 0.60
+background-blur = false
+window-vsync = true
+macos-titlebar-style = hidden
+quit-after-last-window-closed = true
+macos-icon = official
+font-thicken = true
+cursor-style = block
+cursor-style-blink = true
+minimum-contrast = 0
+font-thicken = true
+confirm-close-surface = false
+
+# Split navigation (vim keys)
+# ctrl+shift+hjkl: focus split
+keybind = ctrl+shift+h=goto_split:left
+keybind = ctrl+shift+j=goto_split:down
+keybind = ctrl+shift+k=goto_split:up
+keybind = ctrl+shift+l=goto_split:right
+# ctrl+cmd+hjkl: new split in that direction
+keybind = ctrl+super+h=new_split:left
+keybind = ctrl+super+j=new_split:down
+keybind = ctrl+super+k=new_split:up
+keybind = ctrl+super+l=new_split:right
