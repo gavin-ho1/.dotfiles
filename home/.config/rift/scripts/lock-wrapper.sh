@@ -55,6 +55,23 @@ if [ "${#SAVERS[@]}" -eq 0 ]; then
   exit 1
 fi
 
+# cava only makes sense with audio: it's forced while Spotify plays and
+# dropped from the random pool otherwise.
+CAVA_CMD="${SAVER_cava:-}"
+declare -a QUIET_SAVERS=()
+for cmd in "${SAVERS[@]}"; do
+  [ "$cmd" = "$CAVA_CMD" ] || QUIET_SAVERS+=("$cmd")
+done
+if [ "${#QUIET_SAVERS[@]}" -eq 0 ]; then
+  echo "lock-wrapper.sh: only cava configured; using it even without music" >&2
+  QUIET_SAVERS=("${SAVERS[@]}")
+fi
+
+# Check without launching Spotify if it isn't already running.
+spotify_playing() {
+  [ "$(/usr/bin/osascript -e 'if application "Spotify" is running then tell application "Spotify" to return player state as string' 2>/dev/null)" = "playing" ]
+}
+
 # Run a Ghostty action (e.g. font size) on the focused terminal via AppleScript.
 ghostty_action() {
   /usr/bin/osascript -e \
@@ -80,11 +97,15 @@ while true; do
   # Exit if the lock window was closed instead of starting another saver.
   { : >/dev/tty; } 2>/dev/null || exit 0
   clear
-  cmd="${SAVERS[$((RANDOM % ${#SAVERS[@]}))]}"
-  if [ "${#SAVERS[@]}" -gt 1 ]; then
-    while [ "$cmd" = "$last_cmd" ]; do
-      cmd="${SAVERS[$((RANDOM % ${#SAVERS[@]}))]}"
-    done
+  if [ -n "$CAVA_CMD" ] && spotify_playing; then
+    cmd="$CAVA_CMD"
+  else
+    cmd="${QUIET_SAVERS[$((RANDOM % ${#QUIET_SAVERS[@]}))]}"
+    if [ "${#QUIET_SAVERS[@]}" -gt 1 ]; then
+      while [ "$cmd" = "$last_cmd" ]; do
+        cmd="${QUIET_SAVERS[$((RANDOM % ${#QUIET_SAVERS[@]}))]}"
+      done
+    fi
   fi
   last_cmd="$cmd"
   /opt/homebrew/bin/python3 "$HOME/.config/rift/scripts/lock-saver.py" $cmd &

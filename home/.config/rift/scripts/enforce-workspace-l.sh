@@ -7,6 +7,9 @@ LOCK_WINDOW_FILE=/tmp/rift-lock-window-id
 PREV_WORKSPACE_FILE=/tmp/rift-lock-prev-workspace
 FALLBACK_WORKSPACE=1
 
+# lock-screen.sh is opening the lock window on L and hasn't recorded its id yet.
+[ -f /tmp/rift-lock-launching ] && exit 0
+
 ids="$("$HOME/.config/rift/scripts/rift-compat.py" list-windows --workspace L --format '%{window-id}' 2>/dev/null)"
 [ -z "$ids" ] && exit 0
 
