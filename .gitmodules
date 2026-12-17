@@ -1,0 +1,3 @@
+[submodule "apps/boring.notch"]
+	path = apps/boring.notch
+	url = https://github.com/gavin-ho1/boring.notch.git
