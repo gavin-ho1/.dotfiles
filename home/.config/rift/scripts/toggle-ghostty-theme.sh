@@ -1,6 +1,7 @@
 #!/bin/bash
 
-CONFIG="$HOME/.config/ghostty/config"
+# Resolve the symlink so sed -i edits the file instead of replacing the link.
+CONFIG="$(realpath "$HOME/.config/ghostty/config")"
 DARK_THEME="Ardoise"
 LIGHT_THEME="GitHub Light Default"
 

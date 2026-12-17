@@ -18,13 +18,17 @@ launchctl load ~/Library/LaunchAgents/git.acsandmann.rift.plist
 
 Rift and the helper scripts need **Accessibility** permission, and some also need **Input Monitoring**. Grant these in System Settings → Privacy & Security.
 
-### Live wallpaper
+### Apps
+
+Two small apps of mine live in `apps/`. Build them after `brew bundle`:
 
 ```sh
 ./apps/live-wallpaper/build.sh
+./apps/default-browser-guard/build.sh
 ```
 
-This builds my live wallpaper script as `LiveWallpaper.app` (Swift, needs the Xcode command line tools), copies it to `/Applications`, and uses Node to build the wallpaper into `~/Projects/ascii-wallpapers/live/topographic-slate/`. It adds itself as a login item the first time it runs.
+- **My live wallpaper script** (Swift) shows a live web page as the wallpaper. The build installs `LiveWallpaper.app` to `/Applications` and uses Node to build the wallpaper into `~/Projects/ascii-wallpapers/live/topographic-slate/`. It adds itself as a login item the first time it runs. Needs the Xcode command line tools.
+- **Default Browser Guard** (AppleScript) clicks "Keep" whenever Chrome asks macOS to become the default browser. Give it Accessibility permission, then load its LaunchAgent: `launchctl load ~/Library/LaunchAgents/com.user.default-browser-guard.plist`.
 
 ### Neovim: LaTeX and Markdown
 
@@ -44,8 +48,9 @@ Install BasicTeX, Skim, Tectonic, Deno and ImageMagick from the Brewfile, plus `
 - `zsh-syntax-highlighting`: clone it to `~/zsh-syntax-highlighting`
 - `tui-saver` (lock-screen screensaver): `npm i -g tui-saver`
 - `termflix`, `terminal-toys`: `cargo install termflix terminal-toys`
+- `gloomberb` (aliased to `gb`) and `lorenz-cli`: installed separately
 - `tdf` (PDF viewer used by `sedit`): `cargo install --git https://github.com/itsjunetime/tdf`
-- Rift: build [my fork](https://github.com/gavin-ho1/rift) into `~/Projects/rift-custom`, which `run-custom.sh` expects. For upstream [Rift](https://github.com/acsandmann/rift) from Homebrew, use `scripts/run-rift.sh` instead
+- Rift: build [my fork](https://github.com/gavin-ho1/rift) in `~/Projects/rift-custom`; the LaunchAgent starts it through `~/.config/rift/scripts/run-custom.sh`. For upstream [Rift](https://github.com/acsandmann/rift) from Homebrew, use `~/.config/rift/rift-launchagent.plist` instead, which runs `scripts/run-rift.sh`
 - Trackpad swiping: build [aerospace-swipe](https://github.com/acsandmann/aerospace-swipe) into `~/.local/share/aerospace-swipe`. It works with Rift too
 - Barik: the Brewfile installs upstream Barik; build [my fork](https://github.com/gavin-ho1/barik) to match this config
 
@@ -59,7 +64,7 @@ Install BasicTeX, Skim, Tectonic, Deno and ImageMagick from the Brewfile, plus `
 
 ```text
 home/       Mirrors ~ (symlinked by install.sh)
-apps/       Source for my live wallpaper script
+apps/       Source for my live wallpaper script and Default Browser Guard
 macos/      defaults.sh plus the system keyboard shortcut plist
 Brewfile    Homebrew formulae, casks and taps
 install.sh  Symlink installer

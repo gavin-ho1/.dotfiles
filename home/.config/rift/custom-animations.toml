@@ -487,6 +487,7 @@ app_rules = [
 "Alt + L" = { exec = ["/Users/student/.config/rift/scripts/rift-compat.py", "focus-direction", "right"] }
 "Alt + R" = "balance"
 "Alt + Shift + R" = ["reload_config", { exec = ["/bin/bash", "-c", "export PATH=\"/opt/homebrew/bin:$HOME/.cargo/bin:$HOME/.local/bin:$HOME/bin:$PATH\"; open -g \"hammerspoon://riftreload\""] }]
+"Ctrl + Alt + Shift + R" = { exec = ["/Users/student/.config/rift/scripts/restart-rift.sh"] }
 "Ctrl + Alt + H" = { exec = ["/Users/student/.config/rift/scripts/rift-compat.py", "move-retain-focus", "left"] }
 "Ctrl + Alt + J" = { exec = ["/Users/student/.config/rift/scripts/rift-compat.py", "move-retain-focus", "down"] }
 "Ctrl + Alt + K" = { exec = ["/Users/student/.config/rift/scripts/rift-compat.py", "move-retain-focus", "up"] }

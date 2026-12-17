@@ -1,4 +1,3 @@
-
 export PATH="$HOME/bin:$PATH"
 
 # Lock screen: if lock-screen.sh opened this window, run the lock instead of a shell.
@@ -30,8 +29,6 @@ export XDG_CONFIG_HOME="$HOME/.config/ghostty"
 
 # 3. plugins
 source ~/.p10k.zsh
-source ~/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-eval "$(zoxide init zsh)"
 
 # 4. exports
 export PATH="/opt/homebrew/bin:$PATH"
@@ -75,7 +72,6 @@ alias particles="drift --scene particles"
 alias waveform="drift --scene waveform"
 alias donut="tui-saver --no-hud --scene torus"
 alias orrery="drift --scene orrery"
-alias clock="drift --scene clock"
 alias starfield="drift --scene starfield"
 alias plasma="drift --scene plasma"
 alias life="script -q /dev/null termflix life --clean -c ansi256 | perl ~/.config/termflix/tint.pl"
@@ -106,7 +102,6 @@ if [[ $COLUMNS -ge 105 && $LINES -ge 20 ]]; then
 fi
 
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
-export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 eval "$(rbenv init - zsh)"
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
@@ -127,3 +122,7 @@ alias maze="termflix maze --clean"
 autoload -Uz compinit && compinit -C
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# These two have to come last.
+source ~/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+eval "$(zoxide init zsh)"

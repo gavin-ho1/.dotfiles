@@ -24,7 +24,7 @@
 	<string>Interactive</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/student/Projects/rift-custom/run-custom.sh</string>
+		<string>/Users/student/.config/rift/scripts/run-custom.sh</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>

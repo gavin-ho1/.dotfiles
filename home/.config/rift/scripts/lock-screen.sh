@@ -80,6 +80,7 @@ open -na "Ghostty" --args \
   --macos-titlebar-style=hidden \
   --theme=Ardoise \
   --background-opacity=0.60 \
+  --background-blur=20 \
   --keybind=super+w=ignore \
   --keybind=super+q=ignore
 
