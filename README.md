@@ -2,6 +2,8 @@
 
 My macOS setup.
 
+[![Showcase: click to play](assets/showcase.jpg)](assets/showcase.mp4)
+
 ## Install
 
 ```sh
