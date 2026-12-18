@@ -4,6 +4,7 @@ My macOS setup.
 
 https://github.com/user-attachments/assets/f54d37f6-8b6f-42ad-bf21-37f34bb8774c
 
+It's lowkey a bit laggy sometimes but I'm running an M2 Macbook Air so idk
 ## Install
 
 ```sh
