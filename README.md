@@ -2,7 +2,7 @@
 
 My macOS setup.
 
-[![Showcase: click to play](assets/showcase.jpg)](assets/showcase.mp4)
+[![Showcase: click to play](assets/showcase.jpg)]([assets/showcase.mp4](https://github.com/user-attachments/assets/dc5dddde-173e-47d5-a7e0-8fbfb06d1629))
 
 ## Install
 
