@@ -2,7 +2,7 @@
 
 My macOS setup.
 
-https://github.com/user-attachments/assets/e563f209-0399-48c8-a285-031dd5675acf
+https://github.com/user-attachments/assets/f54d37f6-8b6f-42ad-bf21-37f34bb8774c
 
 ## Install
 
