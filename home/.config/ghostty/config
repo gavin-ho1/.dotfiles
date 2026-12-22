@@ -7,6 +7,8 @@ window-vsync = true
 macos-titlebar-style = hidden
 quit-after-last-window-closed = true
 macos-icon = official
+# Auto secure input hides keys from Rift hotkeys while a password prompt is detected.
+macos-auto-secure-input = false
 font-thicken = true
 cursor-style = block
 cursor-style-blink = true

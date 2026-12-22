@@ -1,0 +1,12 @@
+#!/bin/bash
+# Show which app holds Secure Keyboard Entry. While one does, Rift hotkeys
+# don't fire; quitting that app (or leaving its password field) releases it.
+
+pid="$(ioreg -l -w 0 | grep -o '"kCGSSessionSecureInputPID"=[0-9]*' | head -n1 | cut -d= -f2)"
+
+if [ -z "$pid" ] || [ "$pid" = "0" ]; then
+  echo "Secure input is off."
+  exit 0
+fi
+
+echo "Secure input is on, held by PID $pid: $(ps -o comm= -p "$pid" 2>/dev/null || echo '(process gone)')"
