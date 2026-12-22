@@ -432,6 +432,8 @@ app_rules = [
   { app_id = "net.whatsapp.WhatsApp", title_regex = '(?i)\bcall\b', ax_role = "AXWindow", manage = true, floating = true },
   { title_regex = "updat", floating = true },
   { app_id = "com.colliderli.iina", floating = true },
+  # macOS permission prompts are transient system dialogs, never tiles.
+  { app_id = "com.apple.accessibility.universalAccessAuthWarn", manage = false },
   { app_id = "com.google.Chrome", workspace = 0 },
   { app_id = "com.apple.Safari", workspace = 0 },
   { app_id = "org.libreoffice.script", workspace = 0 },
@@ -441,6 +443,8 @@ app_rules = [
   { app_id = "com.openai.codex", workspace = 1 },
   { app_id = "com.exafunction.windsurf", workspace = 1 },
   { app_id = "com.electron.ollama", workspace = 1 },
+  { app_id = "dev.zed.Zed", workspace = 1 },
+  { app_id = "com.google.antigravity", workspace = 1 },
   { app_id = "com.googlecode.iterm2", workspace = 1 },
   { app_id = "net.imput.helium", workspace = 0 },
   { app_id = "com.mitchellh.ghostty", title_regex = "^cava$", workspace = 3 },

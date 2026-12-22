@@ -432,6 +432,8 @@ app_rules = [
   { app_id = "com.openai.codex", workspace = 1 },
   { app_id = "com.exafunction.windsurf", workspace = 1 },
   { app_id = "com.electron.ollama", workspace = 1 },
+  { app_id = "dev.zed.Zed", workspace = 1 },
+  { app_id = "com.google.antigravity", workspace = 1 },
   { app_id = "com.googlecode.iterm2", workspace = 1 },
   { app_id = "net.imput.helium", workspace = 0 },
   { app_id = "com.mitchellh.ghostty", title_regex = "^cava$", workspace = 3 },
