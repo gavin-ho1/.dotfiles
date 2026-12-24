@@ -1,65 +1,52 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.4",
-  "schemes" : [
+  "$schema": "https://schema.linearmouse.app/0.11.4",
+  "schemes": [
     {
-      "if" : {
-        "device" : {
-          "category" : "mouse"
-        }
-      },
-      "scrolling" : {
-        "reverse" : {
-          "horizontal" : true,
-          "vertical" : true
-        }
-      }
-    },
-    {
-      "buttons" : {
-        "mappings" : [
+      "buttons": {
+        "mappings": [
           {
-            "action" : {
-              "run" : "rift-cli execute workspace next false"
+            "action": {
+              "run": "rift-cli execute workspace next false"
             },
-            "button" : 3,
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "repeat" : true,
-            "shift" : false
+            "button": 3,
+            "command": false,
+            "control": false,
+            "option": false,
+            "repeat": true,
+            "shift": false
           },
           {
-            "action" : {
-              "run" : "rift-cli execute workspace prev false"
+            "action": {
+              "run": "rift-cli execute workspace prev false"
             },
-            "button" : 4,
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "repeat" : true,
-            "shift" : false
+            "button": 4,
+            "command": false,
+            "control": false,
+            "option": false,
+            "repeat": true,
+            "shift": false
           }
         ]
       },
-      "if" : {
-        "device" : {
-          "category" : "mouse",
-          "productID" : "0x400",
-          "productName" : "USB Optical Mouse ",
-          "vendorID" : "0x30fa"
+      "if": {
+        "device": {
+          "category": "mouse",
+          "productID": "0x400",
+          "productName": "USB Optical Mouse ",
+          "vendorID": "0x30fa"
         }
       }
     },
     {
-      "if" : {
-        "device" : {
-          "category" : "trackpad"
+      "if": {
+        "device": {
+          "category": "trackpad"
         }
       },
-      "scrolling" : {
-        "reverse" : {
-          "horizontal" : false,
-          "vertical" : true
+      "scrolling": {
+        "reverse": {
+          "horizontal": false,
+          "vertical": true
         }
       }
     }
