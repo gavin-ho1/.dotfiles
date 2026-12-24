@@ -2,6 +2,19 @@
   "$schema" : "https:\/\/schema.linearmouse.app\/0.11.4",
   "schemes" : [
     {
+      "if" : {
+        "device" : {
+          "category" : "mouse"
+        }
+      },
+      "scrolling" : {
+        "reverse" : {
+          "horizontal" : true,
+          "vertical" : true
+        }
+      }
+    },
+    {
       "buttons" : {
         "mappings" : [
           {
@@ -44,58 +57,9 @@
         }
       },
       "scrolling" : {
-        "acceleration" : 1,
-        "distance" : "auto",
         "reverse" : {
-          "horizontal" : false
-        },
-        "smoothed" : {
-          "enabled" : false
-        },
-        "speed" : 0
-      }
-    },
-    {
-      "if" : {
-        "device" : {
-          "category" : "trackpad",
-          "productID" : "0x0",
-          "productName" : "Apple Internal Keyboard \/ Trackpad",
-          "vendorID" : "0x0"
-        }
-      },
-      "pointer" : {
-        "acceleration" : 1,
-        "disableAcceleration" : false,
-        "redirectsToScroll" : false,
-        "speed" : 1
-      },
-      "scrolling" : {
-        "acceleration" : {
-          "horizontal" : 1,
-          "vertical" : 1.5
-        },
-        "distance" : {
-          "vertical" : "auto"
-        },
-        "modifiers" : {
-          "vertical" : {
-            "option" : {
-              "scale" : 2,
-              "type" : "changeSpeed"
-            }
-          }
-        },
-        "reverse" : {
+          "horizontal" : false,
           "vertical" : true
-        },
-        "smoothed" : {
-          "vertical" : {
-            "enabled" : false
-          }
-        },
-        "speed" : {
-          "vertical" : 15.35
         }
       }
     }
