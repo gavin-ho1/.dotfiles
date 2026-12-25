@@ -28,10 +28,13 @@ Rift and the helper scripts need Accessibility permission, and a few need Input 
 `apps/` has some of my own apps. Build them after `brew bundle`:
 
 ```sh
-./apps/live-wallpaper/build.sh
+./apps/wallpaper-switcher/build.sh   # or ./apps/live-wallpaper/build.sh, not both
 ./apps/default-browser-guard/build.sh
 ```
 
+The wallpaper switcher and Live wallpaper are either/or: Live wallpaper covers the desktop with its own window, so it hides whatever the switcher sets. I use the wallpaper switcher.
+
+- **Wallpaper switcher** (Swift): swww-style wallpaper switching. `alt+w` / `alt+shift+w` go to the next / previous image in `~/Desktop/wallpapers`, growing out from the cursor; `alt+s` opens a coverflow picker (h/l, arrows or a sideways swipe to move, Return to apply). Hotkeys, folder, transition, accent color and blur are set in `~/.config/wallpaper-switcher/config.yaml`. The build puts `Wallpaper Switcher.app` in `/Applications`, and it adds itself as a login item.
 - **Live wallpaper** (Swift): uses a web page as the wallpaper. The build puts `LiveWallpaper.app` in `/Applications` and uses Node to build the wallpaper into `~/Projects/ascii-wallpapers/live/topographic-slate/`. It adds itself as a login item on first launch. Needs the Xcode command line tools.
 - **Default Browser Guard** (AppleScript): clicks "Keep" whenever Chrome asks to be the default browser. Give it Accessibility permission, then `launchctl load ~/Library/LaunchAgents/com.user.default-browser-guard.plist`.
 - **boring.notch** (submodule): [my fork](https://github.com/gavin-ho1/boring.notch) of [Boring Notch](https://github.com/TheBoredTeam/boring.notch), cut down to just the volume/brightness HUD in the notch. Open `apps/boring.notch/boringNotch.xcodeproj` in Xcode and build it. If you cloned without `--recurse-submodules`, run `git submodule update --init` first.

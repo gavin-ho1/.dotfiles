@@ -1,0 +1,12 @@
+# Wallpaper switcher (~/dotfiles/apps/wallpaper-switcher). Every key is required; unknown keys are an error.
+# After editing, use "Reload Config" in the menu-bar icon.
+
+folder: ~/Desktop/wallpapers
+transition: grow          # grow (circle from the cursor), wipe (left to right) or fade
+duration_seconds: 0.8
+next_hotkey: alt+w        # cmd/alt/ctrl/shift + a-z, 0-9, space or an arrow
+previous_hotkey: alt+shift+w
+picker_hotkey: alt+s      # opens the coverflow picker
+picker_accent: 89b4fa     # border of the chosen card, 6 hex digits without #
+picker_blur: 0.6          # blur behind the picker, 0 (none) to 1
+launch_at_login: true
